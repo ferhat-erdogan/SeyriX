@@ -1,0 +1,38 @@
+{
+  "version": 3,
+  "sites": [
+    {
+      "id": "hdfilmcehhennemi",
+      "title": "HdfilmCehennemi",
+      "url": "https://www.hdfilmcehennemi.nl"
+    },
+    {
+      "id": "dizibal",
+      "title": "DiziBal",
+      "url": "https://dizibal.org"
+    },
+    {
+      "id": "fullhdfilmizlesene",
+      "title": "FullHdFilmİzlesene",
+      "url": "https://www.fullhdfilmizlesene.now"
+    },
+    {
+      "id": "filmekseni",
+      "title": "FilmEkseni",
+      "url": "https://filmekseni.pro"
+    },
+    {
+      "id": "canlitvizle",
+      "title": "CanlıTvİzle",
+      "url": "https://me.canlitvizle.tv"
+    },
+
+    {
+      "id": "ornek-site",
+      "title": "Örnek Site 3 (geçici kapalı)",
+      "url": "https://ornek-site-3.org",
+      "enabled": false
+    }
+  ]
+}
+
