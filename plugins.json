@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 3,
+  "version": 4,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -9,7 +9,7 @@
     {
       "id": "hdfilmcehennemi",
       "name": "HdFilmCehennemi",
-      "url": "https://www.hdfilmcehennemi.ws/",
+      "url": "https://www.hdfilmcehennemi.is/",
       "supports": [
         "movie",
         "tv"
