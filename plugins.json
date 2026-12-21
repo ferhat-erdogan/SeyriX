@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 2,
+  "version": 3,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -208,7 +208,7 @@
     {
       "id": "jetfilmizle",
       "name": "JetFilmİzle",
-      "url": "https://jetfilmizle.eu/",
+      "url": "https://jetfilmizle.uk/",
       "movie": {
         "searchUrl": "{url}/arama-json?q={imdbNumber}",
         "searchMethod": "fetch",
