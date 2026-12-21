@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -16,7 +16,7 @@
       ],
       "timeoutSec": 90,
       "movie": {
-        "searchUrl": "https://www.hdfilmcehennemi.ws/search/?q={imdbNumber}",
+        "searchUrl": "{url}/search/?q={imdbNumber}",
         "searchMethod": "fetch",
         "clickDelayMs": 1000,
         "alternatives": [
@@ -37,7 +37,7 @@
         "alternativeTimeoutSec": 15
       },
       "tv": {
-        "searchUrl": "https://www.hdfilmcehennemi.ws/search/?q={imdbNumber}",
+        "searchUrl": "{url}/search/?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultSelector": "a[href*=\"/dizi/\"]",
         "seasonSelector": "button.section-tab[data-tab=\"{season}\"]",
@@ -79,7 +79,7 @@
       ],
       "timeoutSec": 45,
       "movie": {
-        "searchUrl": "https://www.fullhdfilmizlesene.now/arama/{imdbNumber}",
+        "searchUrl": "{url}/arama/{imdbNumber}",
         "playSelector": [
           "ul.list li.film a.tt",
           "#play-video"
@@ -97,7 +97,7 @@
       ],
       "timeoutSec": 60,
       "movie": {
-        "searchUrl": "https://filmmakinesi.to/arama/?s={imdbNumber}",
+        "searchUrl": "{url}/arama/?s={imdbNumber}",
         "playSelector": [
           ".item-relative a.item"
         ],
@@ -121,7 +121,7 @@
         "clickDelayMs": 1000
       },
       "tv": {
-        "searchUrl": "https://filmmakinesi.to/arama/?s={imdbNumber}",
+        "searchUrl": "{url}/arama/?s={imdbNumber}",
         "searchMethod": "fetch",
         "resultSelector": ".item-relative a.item",
         "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
@@ -142,14 +142,14 @@
       ],
       "timeoutSec": 60,
       "movie": {
-        "searchUrl": "https://www.hdfilmizle.best/?s={imdbNumber}",
+        "searchUrl": "{url}/?s={imdbNumber}",
         "playSelector": [
           "a.item",
           ".hdf-before-player"
         ]
       },
       "tv": {
-        "searchUrl": "https://www.hdfilmizle.best/?s={imdbNumber}",
+        "searchUrl": "{url}/?s={imdbNumber}",
         "preSelector": "a.item",
         "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
         "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
@@ -166,14 +166,14 @@
       ],
       "timeoutSec": 60,
       "movie": {
-        "searchUrl": "https://filmekseni.pro/api/search?q={imdbNumber}",
+        "searchUrl": "{url}/api/search?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "data.0.slug",
         "playSelector": "div.rounded-full.p-6.transition-all",
         "clickDelayMs": 1500
       },
       "tv": {
-        "searchUrl": "https://filmekseni.pro/api/search?q={imdbNumber}",
+        "searchUrl": "{url}/api/search?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "data.0.slug",
         "seasonSelector": "nav[aria-label='Sezonlar'] button:nth-last-child({season})",
@@ -187,7 +187,7 @@
       "name": "SetFilmİzle",
       "url": "https://www.setfilmizle.ltd/",
       "movie": {
-        "searchUrl": "https://www.setfilmizle.ltd/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "69925.url",
         "playSelector": [
@@ -195,7 +195,7 @@
         ]
       },
       "tv": {
-        "searchUrl": "https://www.setfilmizle.ltd/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "2496.url",
         "seasonSelector": "button[id=\"sezon-sekme-{season}\"]",
@@ -210,7 +210,7 @@
       "name": "JetFilmİzle",
       "url": "https://jetfilmizle.eu/",
       "movie": {
-        "searchUrl": "https://jetfilmizle.eu/arama-json?q={imdbNumber}",
+        "searchUrl": "{url}/arama-json?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "results.0.url",
         "alternatives": [
@@ -259,7 +259,7 @@
         ]
       },
       "tv": {
-        "searchUrl": "https://jetfilmizle.eu/arama-json?q={imdbNumber}",
+        "searchUrl": "{url}/arama-json?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "results.0.url",
         "seasonSelector": "button.season-btn[data-season=\"{season}\"]",
@@ -294,7 +294,7 @@
       ],
       "timeoutSec": 90,
       "movie": {
-        "searchUrl": "https://webteizle.info/ajax/arama.asp",
+        "searchUrl": "{url}/ajax/arama.asp",
         "searchMethod": "fetch",
         "searchBody": "q={imdbNumber}",
         "resultJsonPath": "results.filmler.results.0.url",
@@ -322,7 +322,7 @@
         "alternativeTimeoutSec": 15
       },
       "tv": {
-        "searchUrl": "https://webteizle.info/ajax/arama.asp",
+        "searchUrl": "{url}/ajax/arama.asp",
         "searchMethod": "fetch",
         "searchBody": "q={imdbNumber}",
         "resultJsonPath": "results.diziler.results.0.url",
@@ -364,7 +364,7 @@
       "name": "sinemacc.com",
       "url": "https://sinemacc.com/",
       "movie": {
-        "searchUrl": "https://sinemacc.com/arama/",
+        "searchUrl": "{url}/arama/",
         "searchMethod": "fetch",
         "searchBody": "action=ajax_search&arama_kelime={imdbNumber}",
         "resultSelector": "a.arama_s",
@@ -395,7 +395,7 @@
       "name": "filmmodu.cc",
       "url": "https://filmmodu.cc/",
       "movie": {
-        "searchUrl": "https://filmmodu.cc/arama/oneri",
+        "searchUrl": "{url}/arama/oneri",
         "searchMethod": "fetch",
         "searchBody": "q={imdbNumber}",
         "resultJsonPath": "films.0.url",
