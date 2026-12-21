@@ -66,8 +66,9 @@ export async function resolveRedirect(origin) {
   return { error: 'bilinmeyen hata' };
 }
 
-// Cloudflare vb. korumalar çalıştırıcı IP'sine 403/429/503 verebilir; yönlendirme yine de görülür.
-const OK_STATUS = (s) => s < 400 || s === 403 || s === 429 || s === 503;
+// Cloudflare, ülke engeli vb. korumalar çalıştırıcı IP'sine 401/403/406/429/451/503 verebilir;
+// yönlendirme yine de görülmüş olur. 404 ve diğer 5xx (site bozuk) kabul edilmez.
+const OK_STATUS = (s) => s < 400 || [401, 403, 406, 429, 451, 503].includes(s);
 
 /**
  * Her origin için yönlendirmeyi çözer ve eski -> yeni eşlemesini üretir.
