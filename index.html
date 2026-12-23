@@ -138,7 +138,7 @@ textarea{min-height:320px;resize:vertical;font:12.5px/1.6 ui-monospace,monospace
     <select class="input" id="sort" aria-label="Sıralama"><option value="order">Kendi sıram</option><option value="name">Ada göre</option><option value="id">Kimliğe göre</option></select>
     <button class="btn" id="reorder" aria-pressed="false" style="white-space:nowrap">Sırala</button><button class="btn primary" id="add" style="white-space:nowrap">Eklenti ekle</button>
   </div>
-  <p class="sub" id="reorderHint" hidden style="margin:0 0 12px">Tutamaçtan sürükle, sıra numarasını değiştir ya da en başa ve en sona gönder.</p>
+  <p class="sub" id="reorderHint" hidden style="margin:0 0 12px">Tutamaçtan sürükle, sıra numarasını değiştir ya da oklarla bir üste veya alta taşı.</p>
   <div id="list"></div>
   <p class="privacy">Dosyan yalnızca bu sekmede işlenir. Site simgeleri için alan adları Google’ın simge servisine gönderilir; JSON’daki görseller kendi adreslerinden yüklenir.</p>
 </main>
@@ -216,7 +216,7 @@ function render(){
   if(sort!=='order')items.sort((a,b)=>String(a.p[sort]).localeCompare(String(b.p[sort]),'tr'));
   $('reorderHint').hidden=!sorting;
   $('list').classList.toggle('sorting',sorting);
-  $('list').innerHTML=sorting&&all.length?all.map((p,i)=>`<div class="line" data-i="${i}"><button class="grip" aria-label="${esc(p.name)} kaynağını sürükle" title="Sürükle">⠿</button><input class="input" type="number" inputmode="numeric" min="1" max="${all.length}" value="${i+1}" aria-label="${esc(p.name)} sırası"><b>${esc(p.name)}</b><button class="btn mini" data-act="first" aria-label="En başa" ${i?'':'disabled'}>⤒</button><button class="btn mini" data-act="last" aria-label="En sona" ${i<all.length-1?'':'disabled'}>⤓</button></div>`).join(''):items.length?items.map(({p,i})=>{
+  $('list').innerHTML=sorting&&all.length?all.map((p,i)=>`<div class="line" data-i="${i}"><button class="grip" aria-label="${esc(p.name)} kaynağını sürükle" title="Sürükle">⠿</button><input class="input" type="number" inputmode="numeric" min="1" max="${all.length}" value="${i+1}" aria-label="${esc(p.name)} sırası"><b>${esc(p.name)}</b><button class="btn mini" data-act="up" aria-label="Bir üste taşı" ${i?'':'disabled'}>↑</button><button class="btn mini" data-act="down" aria-label="Bir alta taşı" ${i<all.length-1?'':'disabled'}>↓</button></div>`).join(''):items.length?items.map(({p,i})=>{
     let host='';try{host=new URL(p.url).hostname}catch{}
     const tags=[...new Set([p.movie&&'movie',p.tv&&'tv',...(Array.isArray(p.supports)?p.supports:[])].filter(Boolean))];
     return `<article class="item" data-i="${i}">
@@ -242,7 +242,7 @@ function move(from,to){if(to<0||to>=config.sources.length||from===to)return;cons
 $('list').onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const i=+b.closest('[data-i]')?.dataset.i,a=b.dataset.act;
-  if(a==='open')openPaster(false);else if(a==='new')openEditor(-1);else if(a==='edit')openEditor(i);else move(i,a==='first'?0:config.sources.length-1);
+  if(a==='open')openPaster(false);else if(a==='new')openEditor(-1);else if(a==='edit')openEditor(i);else move(i,i+(a==='up'?-1:1));
 };
 $('list').onchange=e=>{
   const row=e.target.closest('.line');if(!row)return;

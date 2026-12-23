@@ -1,11 +1,69 @@
 {
   "schema": 1,
-  "version": 5,
+  "version": 6,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
   "image": "https://avatars.githubusercontent.com/u/97000244?v=4",
   "sources": [
+    {
+      "id": "dizibal",
+      "name": "DiziBal",
+      "url": "https://dizibal.org/",
+      "tv": {
+        "searchUrl": "{url}/ara/oneri?q={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": "series",
+          "title": "title",
+          "poster": "poster",
+          "year": "year",
+          "link": "url"
+        },
+        "seasonSelector": "a[href$=\"?sezon={season}#bolumler\"]",
+        "episodeSelector": "a[href$=\"/season/{season}/episode/{episode}\"]"
+      },
+      "movie": {
+        "searchUrl": "{url}/ara/oneri?q={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": "movies",
+          "title": "title",
+          "poster": "poster",
+          "year": "year",
+          "link": "url"
+        }
+      }
+    },
+    {
+      "id": "ddizimom",
+      "name": "DDiziMom",
+      "url": "https://ddizimom.biz/",
+      "tv": {
+        "searchUrl": "{url}/ara/oneri?q={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": "series",
+          "title": "title",
+          "poster": "poster",
+          "year": "year",
+          "link": "url"
+        },
+        "seasonSelector": "a[href$=\"?sezon={season}#bolumler\"]",
+        "episodeSelector": "a[href$=\"/sezon-{season}/bolum-{episode}\"]"
+      },
+      "movie": {
+        "searchUrl": "{url}/ara/oneri?q={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": "movies",
+          "title": "title",
+          "poster": "poster",
+          "year": "year",
+          "link": "url"
+        }
+      }
+    },
     {
       "id": "fullhdfilmizlesene",
       "name": "FullHDFilmİzlesene",
@@ -21,6 +79,130 @@
           "#play-video"
         ],
         "clickDelayMs": 1000
+      }
+    },
+    {
+      "id": "hdfilmizle",
+      "name": "HDFilmİzle",
+      "url": "https://www.hdfilmizle.best",
+      "supports": [
+        "movie",
+        "tv"
+      ],
+      "timeoutSec": 60,
+      "movie": {
+        "searchUrl": "{url}/?s={imdbNumber}",
+        "playSelector": [
+          "a.item",
+          ".hdf-before-player"
+        ]
+      },
+      "tv": {
+        "searchUrl": "{url}/?s={imdbNumber}",
+        "preSelector": "a.item",
+        "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
+        "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
+        "playSelector": ".hdf-before-player"
+      }
+    },
+    {
+      "id": "filmekseni",
+      "name": "FilmEkseni",
+      "url": "https://filmekseni.pro",
+      "supports": [
+        "movie",
+        "tv"
+      ],
+      "timeoutSec": 60,
+      "movie": {
+        "searchUrl": "{url}/api/search?q={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "data.0.slug",
+        "playSelector": "div.rounded-full.p-6.transition-all",
+        "clickDelayMs": 1500
+      },
+      "tv": {
+        "searchUrl": "{url}/api/search?q={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "data.0.slug",
+        "seasonSelector": "nav[aria-label='Sezonlar'] button:nth-last-child({season})",
+        "episodeSelector": "a[href*='/sezon-{season}/bolum-{episode}']",
+        "playSelector": "div.rounded-full.p-6.transition-all",
+        "clickDelayMs": 1500
+      }
+    },
+    {
+      "id": "sinemacc",
+      "name": "SinemaCc",
+      "url": "https://sinemacc.com/",
+      "movie": {
+        "searchUrl": "{url}/arama/",
+        "searchMethod": "fetch",
+        "searchBody": "action=ajax_search&arama_kelime={imdbNumber}",
+        "resultSelector": "a.arama_s",
+        "alternatives": [
+          {
+            "name": "Türkçe Dublaj",
+            "playSelector": [
+              "#player_part > button:nth-child(1)"
+            ]
+          },
+          {
+            "name": "Türkçe Altyazı",
+            "playSelector": [
+              "#player_part > button:nth-child(2)"
+            ]
+          },
+          {
+            "name": "Orjinal Dil",
+            "playSelector": [
+              "#player_part > button:nth-child(3)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "filmmodu",
+      "name": "FilmModu",
+      "url": "https://filmmodu.cc/",
+      "movie": {
+        "searchUrl": "{url}/arama/oneri",
+        "searchMethod": "fetch",
+        "searchBody": "q={imdbNumber}",
+        "resultJsonPath": "films.0.url",
+        "playSelector": [
+          "#fm_kapak"
+        ]
+      },
+      "timeoutSec": 30,
+      "adBlock": [
+        "https://img.filmmodu.cc/privi.mp4",
+        "https://img.filmmodu.cc/dinovi.mp4"
+      ]
+    },
+    {
+      "id": "filmizletv",
+      "name": "FilmİzleTv",
+      "url": "https://filmizletv.to/",
+      "movie": {
+        "searchUrl": "{url}/arama/oneri?q={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "films.0.url",
+        "playSelector": [
+          "button[aria-label=\"Esaretin Bedeli filmini oynat\"]"
+        ]
+      },
+      "tv": {
+        "searchUrl": "{url}/arama/oneri?q={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "series.0.url",
+        "notFoundSelector": "div.durum",
+        "seasonSelector": "div[role=\"tablist\"] > button:nth-child({season})",
+        "episodeSelector": "a[href$=\"/sezon-{season}/bolum-{episode}\"]",
+        "playSelector": [
+          "button[aria-label=\"Bölümü oynat\"]"
+        ]
       }
     },
     {
@@ -88,76 +270,123 @@
       }
     },
     {
-      "id": "hdfilmizle",
-      "name": "HDFilmİzle",
-      "url": "https://www.hdfilmizle.best",
+      "id": "filmmakinesi",
+      "name": "FilmMakinesi",
+      "url": "https://filmmakinesi.to/",
       "supports": [
         "movie",
         "tv"
       ],
       "timeoutSec": 60,
       "movie": {
-        "searchUrl": "{url}/?s={imdbNumber}",
+        "searchUrl": "{url}/arama/?s={imdbNumber}",
         "playSelector": [
-          "a.item",
-          ".hdf-before-player"
-        ]
+          ".item-relative a.item"
+        ],
+        "alternatives": [
+          {
+            "name": "DUAL Close",
+            "playSelector": [
+              ".video-parts a.btn[data-video_url*=\"closeload\"]",
+              ".before-player"
+            ]
+          },
+          {
+            "name": "DUAL Rapid",
+            "playSelector": [
+              ".video-parts a.btn[data-video_url*=\"rapid\"]",
+              ".before-player"
+            ]
+          }
+        ],
+        "alternativeTimeoutSec": 15,
+        "clickDelayMs": 1000
       },
       "tv": {
-        "searchUrl": "{url}/?s={imdbNumber}",
-        "preSelector": "a.item",
+        "searchUrl": "{url}/arama/?s={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultSelector": ".item-relative a.item",
         "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
-        "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
-        "playSelector": ".hdf-before-player"
+        "episodeSelector": "#tab-sezon-{season} .ep-kutu a.item-ep[href$=\"/sezon-{season}/bolum-{episode}/\"]",
+        "playSelector": [
+          ".before-player"
+        ],
+        "clickDelayMs": 1000
       }
     },
     {
-      "id": "filmekseni",
-      "name": "FilmEkseni",
-      "url": "https://filmekseni.pro",
+      "id": "webteizle",
+      "name": "Webteİzle",
+      "url": "https://webteizle.info/",
       "supports": [
         "movie",
         "tv"
       ],
-      "timeoutSec": 60,
+      "timeoutSec": 90,
       "movie": {
-        "searchUrl": "{url}/api/search?q={imdbNumber}",
+        "searchUrl": "{url}/ajax/arama.asp",
         "searchMethod": "fetch",
-        "resultJsonPath": "data.0.slug",
-        "playSelector": "div.rounded-full.p-6.transition-all",
-        "clickDelayMs": 1500
+        "searchBody": "q={imdbNumber}",
+        "resultJsonPath": "results.filmler.results.0.url",
+        "clickDelayMs": 1500,
+        "alternatives": [
+          {
+            "name": "Dublaj",
+            "repeat": 8,
+            "playSelector": [
+              "a[href^=\"/izle/dublaj/\"]",
+              "#embed svg",
+              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
+            ]
+          },
+          {
+            "name": "Altyazı",
+            "repeat": 8,
+            "playSelector": [
+              "a[href^=\"/izle/altyazi/\"]",
+              "#embed svg",
+              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
+            ]
+          }
+        ],
+        "alternativeTimeoutSec": 15
       },
       "tv": {
-        "searchUrl": "{url}/api/search?q={imdbNumber}",
+        "searchUrl": "{url}/ajax/arama.asp",
         "searchMethod": "fetch",
-        "resultJsonPath": "data.0.slug",
-        "seasonSelector": "nav[aria-label='Sezonlar'] button:nth-last-child({season})",
-        "episodeSelector": "a[href*='/sezon-{season}/bolum-{episode}']",
-        "playSelector": "div.rounded-full.p-6.transition-all",
-        "clickDelayMs": 1500
-      }
-    },
-    {
-      "id": "setfilmizle",
-      "name": "SetFilmİzle",
-      "url": "https://www.setfilmizle.ltd/",
-      "movie": {
-        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultJsonPath": "69925.url",
+        "searchBody": "q={imdbNumber}",
+        "resultJsonPath": "results.diziler.results.0.url",
+        "resultDomains": [
+          "sezonlukdizi.org",
+          "sezonlukdizi.cc"
+        ],
+        "preSelector": "a[sekme=\"bolumler\"]",
+        "seasonSelector": "#dizidetay .tabular.menu a.item[data-tab=\"{season}\"]",
+        "episodeSelector": "#dizidetay .bolumler .ui.tab[data-tab=\"{season}\"] a[href$=\"/{season}-sezon-{episode}-bolum.html\"]",
         "playSelector": [
-          "div[role=\"button\"]"
-        ]
-      },
-      "tv": {
-        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultJsonPath": "2496.url",
-        "seasonSelector": "button[id=\"sezon-sekme-{season}\"]",
-        "episodeSelector": "a[href$=\"-{season}-sezon-{episode}-bolum/\"]",
-        "playSelector": [
-          "div[role=\"button\"]"
-        ]
+          "#embed svg",
+          "#dilsec a.active[data-dil]"
+        ],
+        "clickDelayMs": 1500,
+        "alternatives": [
+          {
+            "name": "Altyazı",
+            "repeat": 8,
+            "playSelector": [
+              "#dilsec a[data-dil=\"1\"]",
+              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
+            ]
+          },
+          {
+            "name": "Dublaj",
+            "repeat": 8,
+            "playSelector": [
+              "#dilsec a[data-dil=\"0\"]",
+              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
+            ]
+          }
+        ],
+        "alternativeTimeoutSec": 15
       }
     },
     {
@@ -240,225 +469,25 @@
       }
     },
     {
-      "id": "webteizle",
-      "name": "Webteİzle",
-      "url": "https://webteizle.info/",
-      "supports": [
-        "movie",
-        "tv"
-      ],
-      "timeoutSec": 90,
+      "id": "setfilmizle",
+      "name": "SetFilmİzle",
+      "url": "https://www.setfilmizle.ltd/",
       "movie": {
-        "searchUrl": "{url}/ajax/arama.asp",
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
         "searchMethod": "fetch",
-        "searchBody": "q={imdbNumber}",
-        "resultJsonPath": "results.filmler.results.0.url",
-        "clickDelayMs": 1500,
-        "alternatives": [
-          {
-            "name": "Dublaj",
-            "repeat": 8,
-            "playSelector": [
-              "a[href^=\"/izle/dublaj/\"]",
-              "#embed svg",
-              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
-            ]
-          },
-          {
-            "name": "Altyazı",
-            "repeat": 8,
-            "playSelector": [
-              "a[href^=\"/izle/altyazi/\"]",
-              "#embed svg",
-              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
-            ]
-          }
-        ],
-        "alternativeTimeoutSec": 15
-      },
-      "tv": {
-        "searchUrl": "{url}/ajax/arama.asp",
-        "searchMethod": "fetch",
-        "searchBody": "q={imdbNumber}",
-        "resultJsonPath": "results.diziler.results.0.url",
-        "resultDomains": [
-          "sezonlukdizi.org",
-          "sezonlukdizi.cc"
-        ],
-        "preSelector": "a[sekme=\"bolumler\"]",
-        "seasonSelector": "#dizidetay .tabular.menu a.item[data-tab=\"{season}\"]",
-        "episodeSelector": "#dizidetay .bolumler .ui.tab[data-tab=\"{season}\"] a[href$=\"/{season}-sezon-{episode}-bolum.html\"]",
+        "resultJsonPath": "69925.url",
         "playSelector": [
-          "#embed svg",
-          "#dilsec a.active[data-dil]"
-        ],
-        "clickDelayMs": 1500,
-        "alternatives": [
-          {
-            "name": "Altyazı",
-            "repeat": 8,
-            "playSelector": [
-              "#dilsec a[data-dil=\"1\"]",
-              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
-            ]
-          },
-          {
-            "name": "Dublaj",
-            "repeat": 8,
-            "playSelector": [
-              "#dilsec a[data-dil=\"0\"]",
-              "#alternatif .menu div.item[data-id]:nth-of-type({n})"
-            ]
-          }
-        ],
-        "alternativeTimeoutSec": 15
-      }
-    },
-    {
-      "id": "sinemacc",
-      "name": "SinemaCc",
-      "url": "https://sinemacc.com/",
-      "movie": {
-        "searchUrl": "{url}/arama/",
-        "searchMethod": "fetch",
-        "searchBody": "action=ajax_search&arama_kelime={imdbNumber}",
-        "resultSelector": "a.arama_s",
-        "alternatives": [
-          {
-            "name": "Türkçe Dublaj",
-            "playSelector": [
-              "#player_part > button:nth-child(1)"
-            ]
-          },
-          {
-            "name": "Türkçe Altyazı",
-            "playSelector": [
-              "#player_part > button:nth-child(2)"
-            ]
-          },
-          {
-            "name": "Orjinal Dil",
-            "playSelector": [
-              "#player_part > button:nth-child(3)"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "filmmodu",
-      "name": "FilmModu",
-      "url": "https://filmmodu.cc/",
-      "movie": {
-        "searchUrl": "{url}/arama/oneri",
-        "searchMethod": "fetch",
-        "searchBody": "q={imdbNumber}",
-        "resultJsonPath": "films.0.url",
-        "playSelector": [
-          "#fm_kapak"
-        ]
-      },
-      "timeoutSec": 30,
-      "adBlock": [
-        "https://img.filmmodu.cc/privi.mp4",
-        "https://img.filmmodu.cc/dinovi.mp4"
-      ]
-    },
-    {
-      "id": "dizibal",
-      "name": "DiziBal",
-      "url": "https://dizibal.org/",
-      "tv": {
-        "searchUrl": "{url}/ara/oneri?q={title}",
-        "searchMethod": "fetch",
-        "match": {
-          "item": "series",
-          "title": "title",
-          "poster": "poster",
-          "year": "year",
-          "link": "url"
-        },
-        "seasonSelector": "a[href$=\"?sezon={season}#bolumler\"]",
-        "episodeSelector": "a[href$=\"/season/{season}/episode/{episode}\"]"
-      },
-      "movie": {
-        "searchUrl": "{url}/ara/oneri?q={title}",
-        "searchMethod": "fetch",
-        "match": {
-          "item": "movies",
-          "title": "title",
-          "poster": "poster",
-          "year": "year",
-          "link": "url"
-        }
-      }
-    },
-    {
-      "id": "filmmakinesi",
-      "name": "FilmMakinesi",
-      "url": "https://filmmakinesi.to/",
-      "supports": [
-        "movie",
-        "tv"
-      ],
-      "timeoutSec": 60,
-      "movie": {
-        "searchUrl": "{url}/arama/?s={imdbNumber}",
-        "playSelector": [
-          ".item-relative a.item"
-        ],
-        "alternatives": [
-          {
-            "name": "DUAL Close",
-            "playSelector": [
-              ".video-parts a.btn[data-video_url*=\"closeload\"]",
-              ".before-player"
-            ]
-          },
-          {
-            "name": "DUAL Rapid",
-            "playSelector": [
-              ".video-parts a.btn[data-video_url*=\"rapid\"]",
-              ".before-player"
-            ]
-          }
-        ],
-        "alternativeTimeoutSec": 15,
-        "clickDelayMs": 1000
-      },
-      "tv": {
-        "searchUrl": "{url}/arama/?s={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultSelector": ".item-relative a.item",
-        "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
-        "episodeSelector": "#tab-sezon-{season} .ep-kutu a.item-ep[href$=\"/sezon-{season}/bolum-{episode}/\"]",
-        "playSelector": [
-          ".before-player"
-        ],
-        "clickDelayMs": 1000
-      }
-    },
-    {
-      "id": "filmizletv",
-      "name": "FilmİzleTv",
-      "url": "https://filmizletv.to/",
-      "movie": {
-        "searchUrl": "{url}/arama/oneri?q={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultJsonPath": "films.0.url",
-        "playSelector": [
-          "button[aria-label=\"Esaretin Bedeli filmini oynat\"]"
+          "div[role=\"button\"]"
         ]
       },
       "tv": {
-        "searchUrl": "{url}/arama/oneri?q={imdbNumber}",
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
         "searchMethod": "fetch",
-        "resultJsonPath": "series.0.url",
-        "notFoundSelector": "div.durum",
-        "seasonSelector": "div[role=\"tablist\"] > button:nth-child({season})",
-        "episodeSelector": "a[href$=\"/sezon-{season}/bolum-{episode}\"]",
+        "resultJsonPath": "2496.url",
+        "seasonSelector": "button[id=\"sezon-sekme-{season}\"]",
+        "episodeSelector": "a[href$=\"-{season}-sezon-{episode}-bolum/\"]",
         "playSelector": [
-          "button[aria-label=\"Bölümü oynat\"]"
+          "div[role=\"button\"]"
         ]
       }
     }
