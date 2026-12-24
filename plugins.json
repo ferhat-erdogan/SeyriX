@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 6,
+  "version": 7,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -9,7 +9,7 @@
     {
       "id": "dizibal",
       "name": "DiziBal",
-      "url": "https://dizibal.org/",
+      "url": "https://dizibal.icu/",
       "tv": {
         "searchUrl": "{url}/ara/oneri?q={title}",
         "searchMethod": "fetch",
