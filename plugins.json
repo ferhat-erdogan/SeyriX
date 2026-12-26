@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -543,28 +543,6 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "url": "https://www.trgoals184.top",
-      "id": "trgoals",
-      "name": "TrGoals",
-      "live": {
-        "listUrl": "/",
-        "itemSelector": "#tv-listesi li[data-url]",
-        "playSelector": [
-          "#mobil_player video"
-        ]
-      }
-    },
-    {
-      "url": "https://fixbettv84.com/",
-      "id": "fixbettv",
-      "name": "FixBetTv",
-      "live": {
-        "listUrl": "/",
-        "itemSelector": "[id=\"24-7-tab\"] a.channel-item",
-        "name": ".channel-name"
       }
     }
   ]
