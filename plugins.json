@@ -1,11 +1,59 @@
 {
   "schema": 1,
-  "version": 7,
+  "version": 1,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
   "image": "https://avatars.githubusercontent.com/u/97000244?v=4",
   "sources": [
+    {
+      "id": "setfilmizle",
+      "name": "SetFilmİzle",
+      "url": "https://www.setfilmizle.ltd/",
+      "timeoutSec": 60,
+      "movie": {
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "$.*.url",
+        "playSelector": [
+          "div[role=\"button\"]"
+        ]
+      },
+      "tv": {
+        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
+        "searchMethod": "fetch",
+        "resultJsonPath": "$.*.url",
+        "seasonSelector": "button[id=\"sezon-sekme-{season}\"]",
+        "episodeSelector": "a[href$=\"-{season}-sezon-{episode}-bolum/\"]",
+        "playSelector": [
+          "div[role=\"button\"]"
+        ]
+      }
+    },
+    {
+      "id": "hdfilmizle",
+      "name": "HDFilmİzle",
+      "url": "https://www.hdfilmizle.best",
+      "supports": [
+        "movie",
+        "tv"
+      ],
+      "timeoutSec": 60,
+      "movie": {
+        "searchUrl": "{url}/?s={imdbNumber}",
+        "playSelector": [
+          "a.item",
+          ".hdf-before-player"
+        ]
+      },
+      "tv": {
+        "searchUrl": "{url}/?s={imdbNumber}",
+        "preSelector": "a.item",
+        "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
+        "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
+        "playSelector": ".hdf-before-player"
+      }
+    },
     {
       "id": "dizibal",
       "name": "DiziBal",
@@ -65,6 +113,59 @@
       }
     },
     {
+      "id": "dizisol",
+      "name": "DiziSol",
+      "url": "https://dizisol.com/",
+      "tv": {
+        "searchUrl": "{url}/api/tmdb/search/multi?language=tr-TR&query={title}",
+        "searchMethod": "fetch",
+        "resultUrlTemplate": "/dizi/{name|slug}-{id|base36}",
+        "match": {
+          "item": "results",
+          "title": "name",
+          "poster": "poster_path",
+          "year": "first_air_date",
+          "link": "id"
+        },
+        "preSelector": [
+          "a[href^=\"/izle/dizi/\"]"
+        ],
+        "seasonSelector": "div.overflow-x-auto > button:nth-child({season})",
+        "episodeSelector": "div.flex.gap-3.pb-3 > button:nth-child({episode})"
+      },
+      "movie": {
+        "searchUrl": "{url}/api/tmdb/search/multi?language=tr-TR&query={title}",
+        "searchMethod": "fetch",
+        "resultUrlTemplate": "/film/{title|slug}-{id|base36}",
+        "match": {
+          "item": "results",
+          "title": "title",
+          "poster": "poster_path",
+          "year": "release_date",
+          "link": "id"
+        },
+        "playSelector": [
+          "a.btn-press.group.flex"
+        ]
+      }
+    },
+    {
+      "id": "tvdiziler",
+      "name": "TvDiziler",
+      "url": "https://tvdiziler.tv",
+      "tv": {
+        "searchUrl": "{url}/search?qr={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": "a.block",
+          "title": "h3.truncate",
+          "poster": "img"
+        },
+        "episodeSelector": "li:nth-child(28) > div:nth-child(2) > h6:nth-child(3) > a:nth-child(1)",
+        "episodeNumbering": "absolute"
+      }
+    },
+    {
       "id": "fullhdfilmizlesene",
       "name": "FullHDFilmİzlesene",
       "url": "https://www.fullhdfilmizlesene.now/",
@@ -79,30 +180,6 @@
           "#play-video"
         ],
         "clickDelayMs": 1000
-      }
-    },
-    {
-      "id": "hdfilmizle",
-      "name": "HDFilmİzle",
-      "url": "https://www.hdfilmizle.best",
-      "supports": [
-        "movie",
-        "tv"
-      ],
-      "timeoutSec": 60,
-      "movie": {
-        "searchUrl": "{url}/?s={imdbNumber}",
-        "playSelector": [
-          "a.item",
-          ".hdf-before-player"
-        ]
-      },
-      "tv": {
-        "searchUrl": "{url}/?s={imdbNumber}",
-        "preSelector": "a.item",
-        "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
-        "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
-        "playSelector": ".hdf-before-player"
       }
     },
     {
@@ -469,26 +546,25 @@
       }
     },
     {
-      "id": "setfilmizle",
-      "name": "SetFilmİzle",
-      "url": "https://www.setfilmizle.ltd/",
-      "movie": {
-        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultJsonPath": "69925.url",
+      "url": "https://www.trgoals184.top",
+      "id": "trgoals",
+      "name": "TrGoals",
+      "live": {
+        "listUrl": "/",
+        "itemSelector": "#tv-listesi li[data-url]",
         "playSelector": [
-          "div[role=\"button\"]"
+          "#mobil_player video"
         ]
-      },
-      "tv": {
-        "searchUrl": "{url}/wp-admin/admin-ajax.php?action=stf_live_search&keyword={imdbNumber}",
-        "searchMethod": "fetch",
-        "resultJsonPath": "2496.url",
-        "seasonSelector": "button[id=\"sezon-sekme-{season}\"]",
-        "episodeSelector": "a[href$=\"-{season}-sezon-{episode}-bolum/\"]",
-        "playSelector": [
-          "div[role=\"button\"]"
-        ]
+      }
+    },
+    {
+      "url": "https://fixbettv84.com/",
+      "id": "fixbettv",
+      "name": "FixBetTv",
+      "live": {
+        "listUrl": "/",
+        "itemSelector": "[id=\"24-7-tab\"] a.channel-item",
+        "name": ".channel-name"
       }
     }
   ]
