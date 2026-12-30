@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 4,
+  "version": 6,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -40,15 +40,17 @@
       ],
       "timeoutSec": 60,
       "movie": {
-        "searchUrl": "{url}/?s={imdbNumber}",
+        "searchUrl": "{url}/ajax/autocomplete/?s={imdbNumber}&lang=tr",
+        "searchMethod": "fetch",
+        "resultSelector": ".hdf-autocomplete-kayit a",
         "playSelector": [
-          "a.item",
           ".hdf-before-player"
         ]
       },
       "tv": {
-        "searchUrl": "{url}/?s={imdbNumber}",
-        "preSelector": "a.item",
+        "searchUrl": "{url}/ajax/autocomplete/?s={imdbNumber}&lang=tr",
+        "searchMethod": "fetch",
+        "resultSelector": ".hdf-autocomplete-kayit a",
         "seasonSelector": "button[data-bs-target=\"#tab-sezon-{season}\"]",
         "episodeSelector": "#tab-sezon-{season} a.hdf-item-ep[href$=\"-{season}-sezon-{episode}-bolum/\"]",
         "playSelector": ".hdf-before-player"
@@ -292,7 +294,6 @@
         "searchUrl": "{url}/arama/oneri?q={imdbNumber}",
         "searchMethod": "fetch",
         "resultJsonPath": "series.0.url",
-        "notFoundSelector": "div.durum",
         "seasonSelector": "div[role=\"tablist\"] > button:nth-child({season})",
         "episodeSelector": "a[href$=\"/sezon-{season}/bolum-{episode}\"]",
         "playSelector": [
