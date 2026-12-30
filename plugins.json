@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 3,
+  "version": 4,
   "name": "Seyrix Kaynakları",
   "author": "BlackHope01",
   "description": "Türkçe film ve dizi kaynakları. Hızlı, güncel ve güvenilir izleme deneyimi.",
@@ -161,7 +161,25 @@
           "title": "h3.truncate",
           "poster": "img"
         },
-        "episodeSelector": "li:nth-child(28) > div:nth-child(2) > h6:nth-child(3) > a:nth-child(1)",
+        "episodeSelector": "a[itemprop=\"name\"][href*=\"-{episode}-bolum-\"]",
+        "episodeNumbering": "absolute"
+      }
+    },
+    {
+      "id": "diziizle",
+      "name": "Diziİzle",
+      "url": "https://www.diziizle.you/",
+      "tv": {
+        "searchUrl": "https://www.diziizle.you/ajax/arama-oneri.php?ara={title}",
+        "searchMethod": "fetch",
+        "match": {
+          "item": ".",
+          "title": "b",
+          "link": "u",
+          "year": "y",
+          "poster": "/img/dizi/150/{k}.jpg"
+        },
+        "episodeSelector": "a[href$=\"/bolum-{episode}/\"]",
         "episodeNumbering": "absolute"
       }
     },
@@ -267,7 +285,7 @@
         "searchMethod": "fetch",
         "resultJsonPath": "films.0.url",
         "playSelector": [
-          "button[aria-label=\"Esaretin Bedeli filmini oynat\"]"
+          "button.on-kapak"
         ]
       },
       "tv": {
