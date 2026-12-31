@@ -172,7 +172,7 @@
       "name": "Diziİzle",
       "url": "https://www.diziizle.you/",
       "tv": {
-        "searchUrl": "https://www.diziizle.you/ajax/arama-oneri.php?ara={title}",
+        "searchUrl": "{url}/ajax/arama-oneri.php?ara={title}",
         "searchMethod": "fetch",
         "match": {
           "item": ".",
@@ -183,6 +183,47 @@
         },
         "episodeSelector": "a[href$=\"/bolum-{episode}/\"]",
         "episodeNumbering": "absolute"
+      }
+    },
+    {
+      "id": "dizipal152",
+      "name": "Dizipal",
+      "url": "https://dizipal152.com/",
+      "tv": {
+        "searchUrl": "{url}/bg/searchcontent",
+        "searchMethod": "fetch",
+        "searchVars": {
+          "url": "{url}/",
+          "values": {
+            "cKey": "input[name=cKey]",
+            "cValue": "input[name=cValue]"
+          }
+        },
+        "searchBody": "cKey={var:cKey}&cValue={var:cValue}&type=hepsi&searchterm={imdbNumber}",
+        "resultJsonPath": "data.result.0.used_slug",
+        "resultUrlTemplate": "/{value}",
+        "seasonSelector": "div[role=\"tablist\"] > button:nth-child({season})",
+        "episodeSelector": "a[href$=\"/{season}-sezon/{episode}-bolum\"]"
+      },
+      "movie": {
+        "searchUrl": "{url}/bg/searchcontent",
+        "searchMethod": "fetch",
+        "searchVars": {
+          "url": "{url}/",
+          "values": {
+            "cKey": "input[name=cKey]",
+            "cValue": "input[name=cValue]"
+          }
+        },
+        "searchBody": "cKey={var:cKey}&cValue={var:cValue}&type=hepsi&searchterm={title}",
+        "resultUrlTemplate": "/{value}",
+        "match": {
+          "item": "data.result",
+          "title": "object_name",
+          "poster": "object_poster_url",
+          "year": "object_release_year",
+          "link": "used_slug"
+        }
       }
     },
     {
